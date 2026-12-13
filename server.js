@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import webPush from "web-push";
+import { handleCoachRequest } from "./lib/coach.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const distDirectory = path.join(root, "dist");
@@ -126,6 +127,7 @@ app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY === "true");
 app.use(express.json({ limit: "16kb" }));
 app.use("/api/push", sameOriginOnly);
+app.use("/api/coach", sameOriginOnly);
 
 app.get("/api/push/public-key", (_request, response) => {
   if (!hasAllVapidSettings) {
@@ -206,6 +208,11 @@ app.post("/api/push/activity", async (request, response, next) => {
     Object.assign(record, previous);
     return next(error);
   }
+});
+
+app.post("/api/coach", async (request, response) => {
+  const result = await handleCoachRequest(request.body, { clientIp: request.ip });
+  return response.status(result.status).json(result.body);
 });
 
 let dispatchingReminders = false;
