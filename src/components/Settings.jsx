@@ -6,6 +6,8 @@ import { syncStudyBankToGitHub } from "../lib/githubSync.js";
 import { parseStudyContentImport } from "../lib/studyContentImport.js";
 import { resetProgress } from "../lib/storage.js";
 import { categoryLabel, t } from "../lib/i18n.js";
+import DailyReminderSettings from "./DailyReminderSettings.jsx";
+import ScientificTextarea from "./ScientificTextarea.jsx";
 
 const GITHUB_DESTINATION = {
   owner: "RAYANICHOU",
@@ -31,193 +33,13 @@ function emptyFlashcard() {
   return { id: `flashcard-${id}`, category: CATEGORIES[0], question: "", explanation: "" };
 }
 
-const MATH_SYMBOLS = [
-  ["²", "squared", "au carré"],
-  ["³", "cubed", "au cube"],
-  ["ⁿ", "superscript n", "exposant n"],
-  ["₀", "subscript zero", "indice zéro"],
-  ["₁", "subscript one", "indice un"],
-  ["₂", "subscript two", "indice deux"],
-  ["√", "square root", "racine carrée"],
-  ["∛", "cube root", "racine cubique"],
-  ["π", "pi", "pi"],
-  ["±", "plus or minus", "plus ou moins"],
-  ["×", "multiplication", "multiplication"],
-  ["÷", "division", "division"],
-  ["≤", "less than or equal to", "inférieur ou égal à"],
-  ["≥", "greater than or equal to", "supérieur ou égal à"],
-  ["≠", "not equal to", "différent de"],
-  ["≈", "approximately equal to", "environ égal à"],
-  ["∞", "infinity", "infini"],
-  ["°", "degree", "degré"],
-  ["Δ", "delta", "delta"],
-  ["∑", "sum", "somme"],
-  ["∫", "integral", "intégrale"],
-  ["→", "vector or implication arrow", "flèche vecteur ou implication"],
-  ["·", "dot product", "produit scalaire"],
-  ["^", "power", "puissance"],
-  ["sin(", "sine function", "fonction sinus"],
-  ["cos(", "cosine function", "fonction cosinus"],
-  ["tan(", "tangent function", "fonction tangente"],
-  ["log(", "logarithm function", "fonction logarithme"],
-  ["ln(", "natural logarithm function", "fonction logarithme népérien"],
-];
-
-const VARIABLE_SYMBOLS = [
-  ["x", "variable x", "variable x"],
-  ["y", "variable y", "variable y"],
-  ["z", "variable z", "variable z"],
-  ["t", "variable t", "variable t"],
-  ["n", "variable n", "variable n"],
-  ["a", "variable a", "variable a"],
-  ["b", "variable b", "variable b"],
-  ["c", "variable c", "variable c"],
-  ["r", "variable r", "variable r"],
-  ["v", "variable v", "variable v"],
-];
-
-const GREEK_SYMBOLS = [
-  ["α", "alpha", "alpha"],
-  ["β", "beta", "bêta"],
-  ["γ", "gamma", "gamma"],
-  ["δ", "delta", "delta"],
-  ["ε", "epsilon", "epsilon"],
-  ["ζ", "zeta", "zêta"],
-  ["η", "eta", "êta"],
-  ["θ", "theta", "thêta"],
-  ["λ", "lambda", "lambda"],
-  ["μ", "mu", "mu"],
-  ["π", "pi", "pi"],
-  ["ρ", "rho", "rhô"],
-  ["σ", "sigma", "sigma"],
-  ["φ", "phi", "phi"],
-  ["ω", "omega", "oméga"],
-  ["Α", "capital alpha", "alpha majuscule"],
-  ["Β", "capital beta", "bêta majuscule"],
-  ["Γ", "capital gamma", "gamma majuscule"],
-  ["Δ", "capital delta", "delta majuscule"],
-  ["Θ", "capital theta", "thêta majuscule"],
-  ["Λ", "capital lambda", "lambda majuscule"],
-  ["Π", "capital pi", "pi majuscule"],
-  ["Σ", "capital sigma", "sigma majuscule"],
-  ["Φ", "capital phi", "phi majuscule"],
-  ["Ω", "capital omega", "oméga majuscule"],
-];
-
-function ScientificTextarea({ id, label, value, onChange, rows, placeholder, language, className }) {
-  const [keyboardOpen, setKeyboardOpen] = useState(false);
-  const [keyboardGroup, setKeyboardGroup] = useState("math");
-  const textareaRef = useRef(null);
-  const selectionRef = useRef(null);
-  const keyboardId = `${id}-math-keyboard`;
-
-  const replaceSelection = (text, deleteBefore = false) => {
-    const textarea = textareaRef.current;
-    if (!textarea) return;
-    let { start, end } = selectionRef.current || { start: value.length, end: value.length };
-    if (deleteBefore && start === end && start > 0) {
-      const previousCharacters = Array.from(value.slice(0, start));
-      start -= previousCharacters[previousCharacters.length - 1].length;
-    }
-    if (deleteBefore && start === end) return;
-    const nextValue = `${value.slice(0, start)}${text}${value.slice(end)}`;
-    selectionRef.current = { start: start + text.length, end: start + text.length };
-    onChange(nextValue);
-    requestAnimationFrame(() => {
-      textarea.focus();
-      textarea.setSelectionRange(start + text.length, start + text.length);
-    });
-  };
-
-  const symbolSets = {
-    math: MATH_SYMBOLS,
-    variables: VARIABLE_SYMBOLS,
-    greek: GREEK_SYMBOLS,
-  };
-
-  const rememberSelection = (textarea) => {
-    selectionRef.current = { start: textarea.selectionStart, end: textarea.selectionEnd };
-  };
-
-  return <div>
-    <label htmlFor={id} className="block text-[10px] font-semibold text-slate-400">{label}</label>
-    <textarea
-      ref={textareaRef}
-      id={id}
-      required
-      rows={rows}
-      value={value}
-      onChange={(event) => {
-        rememberSelection(event.target);
-        onChange(event.target.value);
-      }}
-      onSelect={(event) => rememberSelection(event.target)}
-      onBlur={(event) => rememberSelection(event.target)}
-      placeholder={placeholder}
-      className={className}
-    />
-    <button
-      type="button"
-      aria-expanded={keyboardOpen}
-      aria-controls={keyboardId}
-      onClick={() => setKeyboardOpen((open) => !open)}
-      className="mt-1 flex min-h-10 items-center gap-2 rounded-lg px-2 text-[11px] font-semibold text-sky-300 hover:bg-sky-300/[0.06]"
-    >
-      <span aria-hidden="true" className="text-sm">√ π</span>
-      {keyboardOpen
-        ? t(language, "Hide scientific keyboard", "Masquer le clavier scientifique")
-        : t(language, "Scientific keyboard", "Clavier scientifique")}
-    </button>
-    {keyboardOpen && <div id={keyboardId} role="group" aria-label={t(language, "Scientific symbols", "Symboles scientifiques")} className="grid grid-cols-6 gap-1 rounded-xl border border-white/[0.08] bg-black/10 p-2">
-      <div className="col-span-6 grid grid-cols-3 gap-1" role="group" aria-label={t(language, "Symbol categories", "Catégories de symboles")}>
-        {[
-          ["math", t(language, "Maths", "Calcul")],
-          ["variables", t(language, "Variables", "Variables")],
-          ["greek", t(language, "Greek", "Grec")],
-        ].map(([group, groupLabel]) => <button
-          key={group}
-          type="button"
-          aria-pressed={keyboardGroup === group}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => setKeyboardGroup(group)}
-          className={`min-h-9 rounded-lg px-1 text-[11px] font-semibold ${keyboardGroup === group ? "bg-sky-300/15 text-sky-200" : "text-slate-400 hover:bg-white/[0.04]"}`}
-        >{groupLabel}</button>)}
-      </div>
-      {symbolSets[keyboardGroup].map(([symbol, englishName, frenchName]) => <button
-        key={symbol}
-        type="button"
-        aria-label={t(language, `Insert ${englishName}`, `Insérer ${frenchName}`)}
-        title={t(language, englishName, frenchName)}
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => replaceSelection(symbol)}
-        className="min-h-10 rounded-lg border border-white/[0.06] bg-white/[0.025] text-base font-semibold text-slate-200 hover:border-sky-300/30 hover:bg-sky-300/[0.08] active:bg-sky-300/[0.15]"
-      >{symbol}</button>)}
-      <button
-        type="button"
-        aria-label={t(language, "Delete before the cursor or selection", "Supprimer avant le curseur ou la sélection")}
-        title={t(language, "Delete", "Supprimer")}
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => replaceSelection("", true)}
-        className="col-span-3 flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.025] text-xs font-semibold text-slate-200 hover:border-rose-300/30 hover:bg-rose-300/[0.08]"
-      ><span aria-hidden="true" className="text-base">⌫</span>{t(language, "Delete", "Supprimer")}</button>
-      <button
-        type="button"
-        aria-label={t(language, "Insert a new line", "Insérer un retour à la ligne")}
-        title={t(language, "Enter", "Entrée")}
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => replaceSelection("\n")}
-        className="col-span-3 flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.025] text-xs font-semibold text-slate-200 hover:border-sky-300/30 hover:bg-sky-300/[0.08]"
-      ><span aria-hidden="true" className="text-base">↵</span>{t(language, "Enter", "Entrée")}</button>
-    </div>}
-  </div>;
-}
-
 export default function Settings({
   data,
   language,
   theme,
   onLanguageChange,
   onThemeChange,
+  onReminderChange,
   onSaveQuestions,
   onUpdateQuestion,
   onDeleteQuestion,
@@ -596,6 +418,8 @@ export default function Settings({
       </div>
     </section>
 
+    <DailyReminderSettings reminder={data.dailyReminder} language={language} onChange={onReminderChange} />
+
     <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
       <button type="button" aria-expanded={addQuestionsOpen} aria-controls="add-questions-panel" onClick={() => setAddQuestionsOpen((open) => !open)} className="flex min-h-12 w-full items-center gap-3 text-left">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-300/10 text-sky-200"><FileText size={18} /></span>
@@ -625,16 +449,21 @@ export default function Settings({
             {CATEGORIES.map((item) => <option key={item} value={item}>{categoryLabel(language, item)}</option>)}
           </select>
         </label>
-        <label className="block text-[10px] font-semibold text-slate-400">{t(language, "Question", "Énoncé")}
-          <textarea required rows={3} value={manualQuestion.question} onChange={(event) => updateManualQuestion({ question: event.target.value })} placeholder={t(language, "Write the question…", "Saisissez votre question…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-sm leading-relaxed text-slate-200 placeholder:text-slate-600" />
-        </label>
+        <ScientificTextarea id="manual-question" label={t(language, "Question", "Énoncé")} value={manualQuestion.question} onChange={(question) => updateManualQuestion({ question })} rows={3} required language={language} placeholder={t(language, "Write the question…", "Saisissez votre question…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-sm leading-relaxed text-slate-200 placeholder:text-slate-600" />
         <fieldset>
           <legend className="text-[10px] font-semibold text-slate-400">{t(language, "Answer choices", "Choix de réponse")}</legend>
           <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
-            {manualQuestion.options.map((option, index) => <label key={index} className="block text-[10px] font-semibold text-slate-500">
-              {t(language, `Choice ${String.fromCharCode(65 + index)}`, `Choix ${String.fromCharCode(65 + index)}`)}
-              <input required value={option} onChange={(event) => updateManualQuestion({ options: manualQuestion.options.map((item, itemIndex) => itemIndex === index ? event.target.value : item) })} className="mt-1 min-h-11 w-full rounded-lg border border-white/[0.08] bg-[#0b1220] px-3 text-xs text-slate-200" />
-            </label>)}
+            {manualQuestion.options.map((option, index) => <ScientificTextarea
+              key={index}
+              id={`manual-question-choice-${index}`}
+              label={t(language, `Choice ${String.fromCharCode(65 + index)}`, `Choix ${String.fromCharCode(65 + index)}`)}
+              value={option}
+              onChange={(value) => updateManualQuestion({ options: manualQuestion.options.map((item, itemIndex) => itemIndex === index ? value : item) })}
+              rows={1}
+              required
+              language={language}
+              className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs text-slate-200"
+            />)}
           </div>
         </fieldset>
         <label className="block text-[10px] font-semibold text-slate-400">{t(language, "Correct answer", "Bonne réponse")}
@@ -643,9 +472,7 @@ export default function Settings({
             {manualQuestion.options.map((option, index) => <option key={index} value={index}>{String.fromCharCode(65 + index)} — {option || t(language, `Choice ${String.fromCharCode(65 + index)}`, `Choix ${String.fromCharCode(65 + index)}`)}</option>)}
           </select>
         </label>
-        <label className="block text-[10px] font-semibold text-slate-400">{t(language, "Explanation (optional)", "Explication (facultative)")}
-          <textarea rows={3} value={manualQuestion.explanation} onChange={(event) => setManualQuestion((current) => ({ ...current, explanation: event.target.value }))} placeholder={t(language, "Explain the answer or show the calculation…", "Expliquez la réponse ou détaillez le calcul…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200 placeholder:text-slate-600" />
-        </label>
+        <ScientificTextarea id="manual-question-explanation" label={t(language, "Explanation (optional)", "Explication (facultative)")} value={manualQuestion.explanation} onChange={(explanation) => setManualQuestion((current) => ({ ...current, explanation }))} rows={3} language={language} placeholder={t(language, "Explain the answer or show the calculation…", "Expliquez la réponse ou détaillez le calcul…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200 placeholder:text-slate-600" />
         {manualDuplicate && <div className="rounded-lg border border-amber-300/20 bg-amber-300/[0.05] p-3 text-[11px] leading-relaxed text-amber-100">
           <p className="font-bold">{manualDuplicate.exact ? t(language, "Exact duplicate detected", "Doublon exact détecté") : t(language, "Similar wording already exists", "Énoncé similaire déjà présent")}</p>
           <p className="mt-1">{t(language, "Existing entry:", "Entrée existante :")} {categoryLabel(language, manualDuplicate.item.category)} · {t(language, "answer", "réponse")} {String.fromCharCode(65 + manualDuplicate.item.answer)}{!manualDuplicate.sameOptions ? t(language, " · different options", " · choix différents") : ""}{!manualDuplicate.sameCategory ? t(language, " · different subject", " · matière différente") : ""}</p>
@@ -672,8 +499,8 @@ export default function Settings({
               {CATEGORIES.map((item) => <option key={item} value={item}>{categoryLabel(language, item)}</option>)}
             </select>
           </label>
-          <ScientificTextarea id="manual-flashcard-front" label={t(language, "Front · term or prompt", "Recto · terme ou question")} value={manualFlashcard.question} onChange={(question) => setManualFlashcard((current) => ({ ...current, question }))} rows={2} language={language} placeholder={t(language, "e.g. Newton’s second law", "Ex. : deuxième loi de Newton")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-sm leading-relaxed text-slate-200 placeholder:text-slate-600" />
-          <ScientificTextarea id="manual-flashcard-back" label={t(language, "Back · definition or explanation", "Verso · définition ou explication")} value={manualFlashcard.explanation} onChange={(explanation) => setManualFlashcard((current) => ({ ...current, explanation }))} rows={4} language={language} placeholder={t(language, "Write the definition, formula, or an example…", "Saisissez la définition, la formule ou un exemple…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200 placeholder:text-slate-600" />
+          <ScientificTextarea id="manual-flashcard-front" label={t(language, "Front · term or prompt", "Recto · terme ou question")} value={manualFlashcard.question} onChange={(question) => setManualFlashcard((current) => ({ ...current, question }))} rows={2} required language={language} placeholder={t(language, "e.g. Newton’s second law", "Ex. : deuxième loi de Newton")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-sm leading-relaxed text-slate-200 placeholder:text-slate-600" />
+          <ScientificTextarea id="manual-flashcard-back" label={t(language, "Back · definition or explanation", "Verso · définition ou explication")} value={manualFlashcard.explanation} onChange={(explanation) => setManualFlashcard((current) => ({ ...current, explanation }))} rows={4} required language={language} placeholder={t(language, "Write the definition, formula, or an example…", "Saisissez la définition, la formule ou un exemple…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200 placeholder:text-slate-600" />
           <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-sky-400 text-sm font-bold text-navy-950">
             <Plus size={16} />{t(language, "Add flashcard", "Ajouter la flashcard")}
           </button>
@@ -720,9 +547,7 @@ export default function Settings({
                 </select>
               </label>
             </div>
-            <label className="mt-2 block text-[10px] font-semibold text-slate-500" htmlFor={`explanation-${question.id}`}>{t(language, "Explanation", "Explication")} {question.explanation ? t(language, "· detected/suggested", "· détectée/proposée") : t(language, "· optional", "· facultative")}
-              <textarea id={`explanation-${question.id}`} rows={2} value={question.explanation} onChange={(event) => updatePdfQuestion(question.id, { explanation: event.target.value })} placeholder={t(language, "Add an explanation or calculation steps…", "Ajouter une explication ou une étape de calcul…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-2 text-xs leading-relaxed text-slate-200 placeholder:text-slate-700" />
-            </label>
+            <ScientificTextarea id={`explanation-${question.id}`} label={`${t(language, "Explanation", "Explication")} ${question.explanation ? t(language, "· detected/suggested", "· détectée/proposée") : t(language, "· optional", "· facultative")}`} value={question.explanation} onChange={(explanation) => updatePdfQuestion(question.id, { explanation })} rows={2} language={language} placeholder={t(language, "Add an explanation or calculation steps…", "Ajouter une explication ou une étape de calcul…")} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-2 text-xs leading-relaxed text-slate-200 placeholder:text-slate-700" />
             {!ready && <p className="mt-2 text-[10px] font-semibold text-amber-200">{t(language, "Complete before adding", "À compléter avant l'ajout")}</p>}
             {duplicate && !question.published && <div className="mt-3 rounded-lg border border-amber-300/20 bg-amber-300/[0.05] p-3 text-[11px] leading-relaxed text-amber-100">
               <p className="font-bold">{duplicate.exact ? t(language, "Exact duplicate detected", "Doublon exact détecté") : t(language, "Similar wording already exists", "Énoncé similaire déjà présent")}</p>
@@ -795,24 +620,28 @@ export default function Settings({
                   </select>
                 </label>
                 {isFlashcard
-                  ? <ScientificTextarea id={`edit-flashcard-front-${editingQuestion.id}`} label={t(language, "Front · term or prompt", "Recto · terme ou question")} value={editingQuestion.question} onChange={(question) => updateEditingQuestion({ question })} rows={3} language={language} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" />
-                  : <label className="block text-[10px] font-semibold text-slate-400">{t(language, "Question", "Question")}
-                    <textarea rows={3} value={editingQuestion.question} onChange={(event) => updateEditingQuestion({ question: event.target.value })} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" />
-                  </label>}
-                {isFlashcard ? <ScientificTextarea id={`edit-flashcard-back-${editingQuestion.id}`} label={t(language, "Back · definition or explanation", "Verso · définition ou explication")} value={editingQuestion.explanation || ""} onChange={(explanation) => updateEditingQuestion({ explanation })} rows={4} language={language} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" /> : <>
+                  ? <ScientificTextarea id={`edit-flashcard-front-${editingQuestion.id}`} label={t(language, "Front · term or prompt", "Recto · terme ou question")} value={editingQuestion.question} onChange={(question) => updateEditingQuestion({ question })} rows={3} required language={language} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" />
+                  : <ScientificTextarea id={`edit-question-${editingQuestion.id}`} label={t(language, "Question", "Question")} value={editingQuestion.question} onChange={(question) => updateEditingQuestion({ question })} rows={3} required language={language} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" />}
+                {isFlashcard ? <ScientificTextarea id={`edit-flashcard-back-${editingQuestion.id}`} label={t(language, "Back · definition or explanation", "Verso · définition ou explication")} value={editingQuestion.explanation || ""} onChange={(explanation) => updateEditingQuestion({ explanation })} rows={4} required language={language} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" /> : <>
                 <div className="grid grid-cols-2 gap-2">
-                  {editingQuestion.options.map((option, index) => <label key={index} className="block text-[10px] font-semibold text-slate-400">{t(language, `Choice ${String.fromCharCode(65 + index)}`, `Choix ${String.fromCharCode(65 + index)}`)}
-                    <input value={option} onChange={(event) => updateEditingQuestion({ options: editingQuestion.options.map((value, optionIndex) => optionIndex === index ? event.target.value : value) })} className="mt-1 min-h-11 w-full rounded-lg border border-white/[0.08] bg-[#0b1220] px-2 text-xs text-slate-200" />
-                  </label>)}
+                  {editingQuestion.options.map((option, index) => <ScientificTextarea
+                    key={index}
+                    id={`edit-question-choice-${editingQuestion.id}-${index}`}
+                    label={t(language, `Choice ${String.fromCharCode(65 + index)}`, `Choix ${String.fromCharCode(65 + index)}`)}
+                    value={option}
+                    onChange={(value) => updateEditingQuestion({ options: editingQuestion.options.map((choice, optionIndex) => optionIndex === index ? value : choice) })}
+                    rows={1}
+                    required
+                    language={language}
+                    className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs text-slate-200"
+                  />)}
                 </div>
                 <label className="block text-[10px] font-semibold text-slate-400">{t(language, "Correct answer", "Bonne réponse")}
                   <select value={editingQuestion.answer} onChange={(event) => updateEditingQuestion({ answer: Number(event.target.value) })} className="mt-1 min-h-11 w-full rounded-lg border border-white/[0.08] bg-[#0b1220] px-3 text-xs text-slate-200">
                     {editingQuestion.options.map((_, index) => <option key={index} value={index}>{String.fromCharCode(65 + index)}</option>)}
                   </select>
                 </label>
-                <label className="block text-[10px] font-semibold text-slate-400">{t(language, "Explanation", "Explication")}
-                  <textarea rows={3} value={editingQuestion.explanation || ""} onChange={(event) => updateEditingQuestion({ explanation: event.target.value })} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" />
-                </label>
+                <ScientificTextarea id={`edit-question-explanation-${editingQuestion.id}`} label={t(language, "Explanation", "Explication")} value={editingQuestion.explanation || ""} onChange={(explanation) => updateEditingQuestion({ explanation })} rows={3} language={language} className="mt-1 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0b1220] p-3 text-xs leading-relaxed text-slate-200" />
                 </>}
                 <div className="flex gap-2">
                   <button type="submit" className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-sky-400 text-xs font-bold text-navy-950"><Check size={14} />{t(language, "Save changes", "Enregistrer")}</button>
@@ -858,7 +687,7 @@ export default function Settings({
         </button>
         <form id="json-import-panel" hidden={!jsonImportOpen} onSubmit={importJson} className="mt-2 space-y-3">
           <p className="text-[11px] leading-relaxed text-slate-500">{t(language, "Paste a question array or a previously exported backup. Content is merged by ID; local scores and progress are never replaced.", "Collez un tableau de questions ou une sauvegarde exportée. Le contenu est fusionné par identifiant; les scores et la progression locale ne sont jamais remplacés.")}</p>
-          <textarea required value={jsonImportValue} onChange={(event) => setJsonImportValue(event.target.value)} rows={7} spellCheck="false" placeholder={'[\n  {\n    "id": "unique-id",\n    "category": "Maths",\n    "type": "qcm",\n    "question": "...",\n    "options": ["A", "B", "C", "D"],\n    "answer": 0,\n    "explanation": "..."\n  }\n]'} className="w-full resize-y rounded-xl border border-white/[0.08] bg-[#0b1220] p-3 font-mono text-[11px] leading-relaxed text-slate-200 placeholder:text-slate-600" />
+          <ScientificTextarea id="json-study-content" label={t(language, "Question bank JSON", "JSON de la banque de questions")} value={jsonImportValue} onChange={setJsonImportValue} rows={7} required language={language} placeholder={'[\n  {\n    "id": "unique-id",\n    "category": "Maths",\n    "type": "qcm",\n    "question": "...",\n    "options": ["A", "B", "C", "D"],\n    "answer": 0,\n    "explanation": "..."\n  }\n]'} className="w-full resize-y rounded-xl border border-white/[0.08] bg-[#0b1220] p-3 font-mono text-[11px] leading-relaxed text-slate-200 placeholder:text-slate-600" />
           <button type="submit" disabled={!jsonImportValue.trim() || jsonImporting} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.09] text-xs font-bold text-slate-200 disabled:cursor-not-allowed disabled:opacity-40">
             {jsonImporting ? <LoaderCircle size={15} className="animate-spin" /> : <FileUp size={15} />}
             {jsonImporting ? t(language, "Validating and merging…", "Validation et fusion…") : t(language, "Validate and merge", "Valider et fusionner")}
@@ -868,7 +697,7 @@ export default function Settings({
       <button type="button" onClick={reset} className="mt-3 min-h-12 w-full rounded-xl border border-rose-400/20 bg-rose-400/[0.04] text-sm font-bold text-rose-200 transition hover:bg-rose-400/[0.09]">{t(language, "Reset progress", "Réinitialiser la progression")}</button>
     </section>
 
-    {githubSyncOpen && <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center">
+    {githubSyncOpen && <div className="theme-modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center">
       <section role="dialog" aria-modal="true" aria-labelledby="github-sync-title" className="max-h-[90vh] w-full max-w-[500px] overflow-y-auto rounded-2xl border border-white/10 bg-[#0d1626] p-5 shadow-2xl">
         <div className="flex items-start gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-300/10 text-sky-200"><Github size={20} /></span>

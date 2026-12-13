@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Plane, Sparkles } from "lucide-react";
 import BottomNav from "./components/BottomNav.jsx";
 import Dashboard from "./components/Dashboard.jsx";
@@ -7,8 +7,9 @@ import Flashcards from "./components/Flashcards.jsx";
 import Settings from "./components/Settings.jsx";
 import { loadAppState, saveAppState, mergeQuestions } from "./lib/storage.js";
 import { localDateKey } from "./lib/constants.js";
+import { reportDailyStudyActivity } from "./lib/dailyReminders.js";
 import { t } from "./lib/i18n.js";
-import { addDailyAnswer, addDailyFlashcardReview, addDailySession } from "./lib/progress.js";
+import { addDailyAnswer, addDailyFlashcardReview, addDailySession, getCardReviewSchedule, updateMistakeQueue } from "./lib/progress.js";
 import { shuffle } from "./lib/questionSelection.js";
 
 function App() {
@@ -17,12 +18,27 @@ function App() {
   const [trainingSession, setTrainingSession] = useState(null);
   const [trainingActive, setTrainingActive] = useState(false);
   const [notice, setNotice] = useState("");
+  const reminderActivityDate = useRef("");
   const language = data.language === "fr" ? "fr" : "en";
   const theme = data.theme === "light" ? "light" : "dark";
+  const todayKey = localDateKey(new Date());
 
   useEffect(() => {
     try { saveAppState(data); } catch (error) { setNotice(error.message); }
   }, [data]);
+
+  useEffect(() => {
+    if (!data.dailyReminder?.enabled || !data.activity?.[todayKey]
+      || reminderActivityDate.current === todayKey) return;
+    reminderActivityDate.current = todayKey;
+    reportDailyStudyActivity(language).then((reported) => {
+      if (!reported) reminderActivityDate.current = "";
+    }).catch((error) => {
+      reminderActivityDate.current = "";
+      console.error("Could not sync daily study activity to the push server:", error);
+      setNotice(t(language, "Your study activity could not update today's reminder.", "Votre activité n'a pas pu mettre à jour le rappel du jour."));
+    });
+  }, [data.activity, data.dailyReminder?.enabled, data.dailyReminder?.time, language, todayKey]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -59,12 +75,7 @@ function App() {
         answered: subject.answered + 1,
         correct: subject.correct + (isCorrect ? 1 : 0),
       };
-      const mistakes = isCorrect
-        ? current.mistakes.filter((mistake) => mistake.id !== question.id)
-        : [
-            { id: question.id, attempts: (current.mistakes.find((mistake) => mistake.id === question.id)?.attempts || 0) + 1, lastAt: today },
-            ...current.mistakes.filter((mistake) => mistake.id !== question.id),
-          ];
+      const mistakes = updateMistakeQueue(current.mistakes, question.id, isCorrect, today);
       return {
         ...current,
         mistakes,
@@ -83,15 +94,12 @@ function App() {
   const reviewCard = (id, rating) => setData((current) => {
     const today = localDateKey(new Date());
     const previous = current.cardProgress?.[id] || { repetitions: 0, intervalDays: 0 };
-    const repetitions = rating === "again" ? 0 : previous.repetitions + 1;
-    const intervals = [1, 3, 7, 14, 30];
-    const intervalDays = rating === "again" ? 0 : intervals[Math.min(repetitions - 1, intervals.length - 1)];
-    const dueAt = rating === "again"
-      ? Date.now() + 10 * 60 * 1000
-      : Date.now() + intervalDays * 24 * 60 * 60 * 1000;
+    const { repetitions, intervalDays, dueAt } = getCardReviewSchedule(previous, rating);
     const masteredCards = rating === "again"
       ? current.masteredCards.filter((cardId) => cardId !== id)
-      : current.masteredCards.includes(id) ? current.masteredCards : [...current.masteredCards, id];
+      : rating === "hard" || current.masteredCards.includes(id)
+        ? current.masteredCards
+        : [...current.masteredCards, id];
     return {
       ...current,
       masteredCards,
@@ -100,7 +108,7 @@ function App() {
         [id]: { repetitions, intervalDays, dueAt },
       },
       activity: { ...current.activity, [today]: true },
-      dailyStats: addDailyFlashcardReview(current.dailyStats || {}, today),
+      dailyStats: addDailyFlashcardReview(current.dailyStats || {}, today, id, rating),
     };
   });
   const recordSession = (session) => {
@@ -232,6 +240,7 @@ function App() {
             theme={theme}
             onLanguageChange={(next) => setData((current) => ({ ...current, language: next }))}
             onThemeChange={(next) => setData((current) => ({ ...current, theme: next }))}
+            onReminderChange={(dailyReminder) => setData((current) => ({ ...current, dailyReminder }))}
             onSaveQuestions={saveQuestions}
             onUpdateQuestion={updateManagedQuestion}
             onDeleteQuestion={deleteManagedQuestion}

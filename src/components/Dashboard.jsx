@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, BarChart3, Check, ChevronDown, ChevronRight, Clock3, RotateCcw, Target, Zap } from "lucide-react";
+import { ArrowRight, BarChart3, Check, ChevronDown, ChevronRight, Clock3, Flame, RotateCcw, Target, Trophy, Zap } from "lucide-react";
 import { CATEGORIES, localDateKey } from "../lib/constants.js";
 import { categoryLabel, locale, t } from "../lib/i18n.js";
 import { randomQuestionIds, randomQuestionIdsWithRepeats } from "../lib/questionSelection.js";
@@ -25,16 +25,44 @@ function getPlanDays(activity, startDate) {
   return days;
 }
 
+function getCurrentStreak(activity, todayKey) {
+  const date = new Date(`${todayKey}T12:00:00`);
+  if (!activity[todayKey]) date.setDate(date.getDate() - 1);
+  let streak = 0;
+  while (activity[localDateKey(date)]) {
+    streak += 1;
+    date.setDate(date.getDate() - 1);
+  }
+  return streak;
+}
+
 export default function Dashboard({ data, questions, language, onStart, onOpenTraining }) {
   const [progressPeriod, setProgressPeriod] = useState("day");
   const [reportExpanded, setReportExpanded] = useState(false);
   const stats = data.stats || { answered: 0, correct: 0 };
   const overall = stats.answered ? Math.round((stats.correct / stats.answered) * 100) : null;
   const overallProgress = overall ?? 0;
-  const days = getPlanDays(data.activity || {}, data.planStartDate || localDateKey(new Date()));
+  const todayKey = localDateKey(new Date());
+  const days = getPlanDays(data.activity || {}, data.planStartDate || todayKey);
   const start = Date.parse(`${data.planStartDate || localDateKey(new Date())}T00:00:00Z`);
-  const today = Date.parse(`${localDateKey(new Date())}T00:00:00Z`);
+  const today = Date.parse(`${todayKey}T00:00:00Z`);
   const dayNumber = Math.max(1, Math.min(30, Math.floor((today - start) / 86_400_000) + 1));
+  const totalXp = Object.values(data.dailyStats || {}).reduce((total, day) => total + (Number(day.xp) || 0), 0);
+  const todayXp = Number(data.dailyStats?.[todayKey]?.xp) || 0;
+  const ranks = [
+    { xp: 0, en: "Cadet", fr: "Élève pilote" },
+    { xp: 100, en: "Co-pilot", fr: "Copilote" },
+    { xp: 300, en: "First officer", fr: "Officier pilote" },
+    { xp: 600, en: "Captain", fr: "Commandant" },
+    { xp: 1000, en: "Ace", fr: "As" },
+  ];
+  const rankIndex = ranks.reduce((current, rank, index) => totalXp >= rank.xp ? index : current, 0);
+  const currentRank = ranks[rankIndex];
+  const nextRank = ranks[rankIndex + 1];
+  const rankProgress = nextRank
+    ? Math.min(100, Math.round(((totalXp - currentRank.xp) / (nextRank.xp - currentRank.xp)) * 100))
+    : 100;
+  const streak = getCurrentStreak(data.activity || {}, todayKey);
   const dateLabel = new Intl.DateTimeFormat(locale(language), { day: "numeric", month: "long" }).format(new Date());
   const periodStats = summarizeProgress(data.dailyStats || {}, progressPeriod);
   const subjectGoal = getSubjectQuestionGoal(progressPeriod);
@@ -76,9 +104,9 @@ export default function Dashboard({ data, questions, language, onStart, onOpenTr
         <button onClick={() => onStart(availableCategories.flatMap((category) => randomQuestionIdsWithRepeats(
           questionsByCategory[category],
           SUBJECT_DAILY_QUESTION_GOAL,
-        )), "daily-plan")} disabled={!dailyPlanQuestionCount} className="group flex min-h-[72px] w-full items-center gap-3 rounded-2xl border border-sky-300/20 bg-gradient-to-r from-[#163c61] to-[#17465d] px-4 text-left shadow-lg shadow-sky-950/20 transition hover:brightness-110 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-50">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-300/10 text-sky-200"><Target size={21} /></span>
-          <span className="flex-1"><span className="block text-base font-extrabold text-white">{t(language, "Today's study plan", "Plan de révision du jour")}</span><span className="mt-0.5 block text-[11px] font-medium text-slate-300">{t(language, `${dailyPlanQuestionCount} questions · ${SUBJECT_DAILY_QUESTION_GOAL} per available subject${dailyPlanHasRepeats ? " · repeats expected" : ""}`, `${dailyPlanQuestionCount} QCM · ${SUBJECT_DAILY_QUESTION_GOAL} par matière disponible${dailyPlanHasRepeats ? " · répétitions prévues" : ""}`)}</span></span><ArrowRight size={19} className="text-sky-200" />
+        )), "daily-plan")} disabled={!dailyPlanQuestionCount} className="daily-study-plan group flex min-h-[72px] w-full items-center gap-3 rounded-2xl border border-sky-300/20 bg-gradient-to-r from-[#163c61] to-[#17465d] px-4 text-left shadow-lg shadow-sky-950/20 transition hover:brightness-110 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-50">
+          <span className="daily-study-plan-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-300/10 text-sky-200"><Target size={21} /></span>
+          <span className="flex-1"><span className="daily-study-plan-title block text-base font-extrabold text-white">{t(language, "Today's study plan", "Plan de révision du jour")}</span><span className="daily-study-plan-description mt-0.5 block text-[11px] font-medium text-slate-300">{t(language, `${dailyPlanQuestionCount} questions · ${SUBJECT_DAILY_QUESTION_GOAL} per available subject${dailyPlanHasRepeats ? " · repeats expected" : ""}`, `${dailyPlanQuestionCount} QCM · ${SUBJECT_DAILY_QUESTION_GOAL} par matière disponible${dailyPlanHasRepeats ? " · répétitions prévues" : ""}`)}</span></span><ArrowRight size={19} className="daily-study-plan-arrow text-sky-200" />
         </button>
         {dailyPlanHasRepeats && <p className="px-1 text-[10px] leading-relaxed text-slate-500">{t(language, "Some subjects have fewer than 10 questions in the bank, so questions will repeat within today's plan.", "Certaines matières ont moins de 10 QCM dans la banque; des questions seront donc répétées dans le plan du jour.")}</p>}
         <button onClick={() => onStart(randomQuestionIds(questions, 10), "daily-check-in")} disabled={!questions.length} className="group flex min-h-[72px] w-full items-center gap-3 rounded-2xl bg-sky-400 px-4 text-left text-navy-950 shadow-lg shadow-sky-950/25 transition hover:bg-sky-300 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-50">
@@ -89,7 +117,7 @@ export default function Dashboard({ data, questions, language, onStart, onOpenTr
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-400/10 text-rose-300"><RotateCcw size={19} /></span>
           <span className="flex-1"><span className="block text-sm font-bold text-white">{t(language, "Review my mistakes", "Réviser mes erreurs")}</span><span className="mt-0.5 block text-[11px] text-slate-500">{errorIds.length ? t(language, `${errorIds.length} question${errorIds.length > 1 ? "s" : ""} to revisit`, `${errorIds.length} question${errorIds.length > 1 ? "s" : ""} à retravailler`) : t(language, "Your queue is clear. Great work!", "Votre file est vide, bravo !")}</span></span><ChevronRight size={17} className="text-slate-500" />
         </button>
-        <div className="flex items-center gap-2 px-1 text-[10px] text-slate-600"><Clock3 size={12} /> {t(language, "Questions leave the queue after a correct answer.", "Les erreurs disparaissent de la file après une bonne réponse.")}</div>
+        <div className="flex items-center gap-2 px-1 text-[10px] text-slate-600"><Clock3 size={12} /> {t(language, "Questions leave the queue after correct answers on two different days.", "Les erreurs quittent la file après deux bonnes réponses obtenues à des jours différents.")}</div>
       </section>
 
       <section className="dashboard-hero relative overflow-hidden rounded-[26px] border border-sky-300/15 bg-gradient-to-br from-[#163254] via-[#142a47] to-[#132238] p-5">
@@ -106,6 +134,27 @@ export default function Dashboard({ data, questions, language, onStart, onOpenTr
           </div>
         </div>
         <div className="relative mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-sky-300 transition-all duration-700" style={{ width: `${overallProgress}%` }} /></div>
+      </section>
+
+      <section className="rounded-2xl border border-amber-300/15 bg-gradient-to-br from-[#211f32] to-[#182337] p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-300/10 text-amber-200"><Trophy size={21} /></span>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-amber-200/70">{t(language, "Flight rank", "Grade pilote")}</p>
+              <h2 className="mt-0.5 text-lg font-bold text-white">{t(language, currentRank.en, currentRank.fr)}</h2>
+              <p className="text-[10px] text-slate-400">{totalXp} XP{nextRank ? ` · ${nextRank.xp - totalXp} ${t(language, "to next rank", "avant le grade suivant")}` : ` · ${t(language, "top rank", "grade maximum")}`}</p>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white/[0.04] px-3 py-2 text-right">
+            <Flame size={17} className={streak ? "text-orange-300" : "text-slate-500"} />
+            <span><span className="block text-sm font-bold text-white">{streak}</span><span className="block text-[9px] text-slate-500">{t(language, "day streak", "jours de suite")}</span></span>
+          </div>
+        </div>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/[0.08]" role="progressbar" aria-valuemin={currentRank.xp} aria-valuemax={nextRank?.xp || currentRank.xp} aria-valuenow={Math.min(totalXp, nextRank?.xp || currentRank.xp)} aria-label={t(language, "Progress to next flight rank", "Progression vers le grade suivant")}>
+          <div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${rankProgress}%` }} />
+        </div>
+        <p className="mt-2 text-[10px] leading-relaxed text-slate-500">{t(language, `${todayXp}/100 XP today · 5 XP for a correct question or a successful flashcard, once per item per day.`, `${todayXp}/100 XP aujourd'hui · 5 XP par bonne réponse ou flashcard réussie, une fois par élément et par jour.`)}</p>
       </section>
 
       <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">

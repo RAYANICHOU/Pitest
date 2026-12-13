@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AlarmClock, ArrowLeft, ArrowRight, Check, CircleAlert, ClipboardCheck, RotateCcw } from "lucide-react";
 import { CATEGORIES } from "../lib/constants.js";
 import { categoryLabel, t } from "../lib/i18n.js";
+import { triggerStudyHaptic } from "../lib/haptics.js";
 import { shuffle } from "../lib/questionSelection.js";
 
 const filters = ["Toutes", ...CATEGORIES];
@@ -99,6 +100,7 @@ export default function Training({ questions, mistakes, onAnswer, onSessionCompl
   const filtered = useMemo(() => category === "Toutes" ? questions : questions.filter((question) => question.category === category), [category, questions]);
   const current = session?.[index];
   const complete = session && (exam ? examFinished : index >= session.length);
+  const currentMistake = current ? mistakes.find((mistake) => mistake.id === current.id) : null;
   const score = exam
     ? session?.reduce((total, question) => total + (answers[question.id] === question.answer ? 1 : 0), 0) || 0
     : session?.reduce((total, question) => total + (question._correct ? 1 : 0), 0) || 0;
@@ -116,6 +118,7 @@ export default function Training({ questions, mistakes, onAnswer, onSessionCompl
     if (selected !== null) return;
     setSelected(choice);
     const correct = choice === current.answer;
+    triggerStudyHaptic(correct ? "correct" : "incorrect");
     onAnswer(current, correct);
     setSession((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, _answered: true, _correct: correct } : item));
   };
@@ -219,6 +222,7 @@ export default function Training({ questions, mistakes, onAnswer, onSessionCompl
     </div>
     {!exam && selected !== null && <div role="status" aria-live="polite" className={`rounded-2xl border p-4 ${selected === current.answer ? "border-emerald-400/20 bg-emerald-400/[0.06]" : "border-rose-400/20 bg-rose-400/[0.06]"}`}>
       <p className={`text-sm font-bold ${selected === current.answer ? "text-emerald-200" : "text-rose-200"}`}>{selected === current.answer ? t(language, "Correct!", "Bonne réponse !") : t(language, "Review this one", "À retravailler")}</p>
+      {selected === current.answer && currentMistake?.correctStreak > 0 && <p className="mt-1 text-xs text-slate-300">{t(language, "Correct once. Answer it correctly again on a different day to clear it from your mistake queue.", "Bonne réponse. Répondez correctement un autre jour pour retirer cette question de la file d'erreurs.")}</p>}
       <p className="mt-2 text-xs leading-relaxed text-slate-300">{current.explanation}</p>
     </div>}
     <div className="flex gap-3">

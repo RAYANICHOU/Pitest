@@ -3,6 +3,60 @@ import { localDateKey } from "./constants.js";
 export const SUBJECT_DAILY_QUESTION_GOAL = 10;
 export const SUBJECT_WEEKLY_QUESTION_GOAL = 60;
 export const SUBJECT_MONTHLY_QUESTION_GOAL = 240;
+export const DAILY_XP_CAP = 100;
+
+function awardDailyXp(day, itemId, eligible, idsKey) {
+  const awardedIds = Array.isArray(day[idsKey]) ? day[idsKey] : [];
+  const currentXp = Number(day.xp) || 0;
+  if (!eligible || awardedIds.includes(itemId) || currentXp >= DAILY_XP_CAP) {
+    return { xp: currentXp, awardedIds };
+  }
+
+  return {
+    xp: Math.min(DAILY_XP_CAP, currentXp + 5),
+    awardedIds: [...awardedIds, itemId],
+  };
+}
+
+export function updateMistakeQueue(mistakes, questionId, isCorrect, dateKey) {
+  const existing = mistakes.find((mistake) => mistake.id === questionId);
+  const remaining = mistakes.filter((mistake) => mistake.id !== questionId);
+
+  if (!isCorrect) {
+    return [
+      {
+        ...existing,
+        id: questionId,
+        attempts: (existing?.attempts || 0) + 1,
+        lastAt: dateKey,
+        correctStreak: 0,
+        lastCorrectAt: null,
+      },
+      ...remaining,
+    ];
+  }
+
+  if (!existing) return mistakes;
+
+  const correctStreak = existing.lastCorrectAt === dateKey
+    ? existing.correctStreak || 0
+    : (existing.correctStreak || 0) + 1;
+  return correctStreak >= 2
+    ? remaining
+    : [{ ...existing, correctStreak, lastCorrectAt: dateKey }, ...remaining];
+}
+
+export function getCardReviewSchedule(previous, rating, now = Date.now()) {
+  const repetitions = rating === "again" ? 0 : (previous.repetitions || 0) + 1;
+  const intervals = [1, 3, 7, 14, 30];
+  const nextInterval = intervals[Math.min(repetitions - 1, intervals.length - 1)];
+  const intervalDays = rating === "again" ? 0 : rating === "hard" ? Math.max(0.5, nextInterval / 2) : nextInterval;
+  const dueAt = rating === "again"
+    ? now + 10 * 60 * 1000
+    : now + intervalDays * 24 * 60 * 60 * 1000;
+
+  return { repetitions, intervalDays, dueAt };
+}
 
 function dayAtNoon(dateKey) {
   return new Date(`${dateKey}T12:00:00`);
@@ -87,12 +141,15 @@ export function summarizeProgress(dailyStats = {}, period = "day", now = new Dat
 export function addDailyAnswer(dailyStats, dateKey, question, isCorrect) {
   const day = dailyStats[dateKey] || {};
   const category = day.byCategory?.[question.category] || { answered: 0, correct: 0 };
+  const xp = awardDailyXp(day, question.id, isCorrect, "xpQuestionIds");
   return {
     ...dailyStats,
     [dateKey]: {
       ...day,
       answered: (day.answered || 0) + 1,
       correct: (day.correct || 0) + (isCorrect ? 1 : 0),
+      xp: xp.xp,
+      xpQuestionIds: xp.awardedIds,
       byCategory: {
         ...(day.byCategory || {}),
         [question.category]: {
@@ -119,10 +176,16 @@ export function addDailySession(dailyStats, dateKey, session) {
   };
 }
 
-export function addDailyFlashcardReview(dailyStats, dateKey) {
+export function addDailyFlashcardReview(dailyStats, dateKey, cardId, rating) {
   const day = dailyStats[dateKey] || {};
+  const xp = awardDailyXp(day, cardId, rating === "hard" || rating === "good", "xpFlashcardIds");
   return {
     ...dailyStats,
-    [dateKey]: { ...day, flashcardsReviewed: (day.flashcardsReviewed || 0) + 1 },
+    [dateKey]: {
+      ...day,
+      flashcardsReviewed: (day.flashcardsReviewed || 0) + 1,
+      xp: xp.xp,
+      xpFlashcardIds: xp.awardedIds,
+    },
   };
 }

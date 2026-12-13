@@ -3,6 +3,17 @@ import { localDateKey } from "./constants.js";
 import { t } from "./i18n.js";
 
 const STORAGE_KEY = "cap-pilote-v1";
+const ENGLISH_CONTENT_VERSION = 2;
+const ENGLISH_SEED_IDS = new Set(
+  initialData.filter((item) => item.category === "Anglais").map((item) => item.id),
+);
+function normalizeDailyReminder(reminder) {
+  const time = typeof reminder?.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(reminder.time)
+    ? reminder.time
+    : "18:00";
+  return { enabled: reminder?.enabled === true, time };
+}
+
 const legacySeedPrompts = {
   "ma-01": "Un avion vole à 240 km/h pendant 1 h 30 min. Quelle distance parcourt-il sans vent ?",
   "ma-02": "Un avion vole à 300 km/h dans un vent de face de 40 km/h. Quelle est sa vitesse sol ?",
@@ -25,6 +36,11 @@ export function loadAppState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && Array.isArray(saved.bank)) {
+      const replaceEnglishSeeds = saved.englishContentVersion !== ENGLISH_CONTENT_VERSION;
+      const replacedEnglishIds = replaceEnglishSeeds
+        ? saved.bank.filter((item) => ENGLISH_SEED_IDS.has(item.id)).map((item) => item.id)
+        : [];
+      const replacedEnglishIdSet = new Set(replacedEnglishIds);
       const cardProgress = saved.cardProgress && typeof saved.cardProgress === "object"
         ? saved.cardProgress
         : Object.fromEntries((Array.isArray(saved.masteredCards) ? saved.masteredCards : []).map((id) => [id, {
@@ -33,7 +49,7 @@ export function loadAppState() {
             dueAt: Date.now() + 24 * 60 * 60 * 1000,
           }]));
       const currentSeeds = new Map(initialData.map((item) => [item.id, item]));
-      const bank = saved.bank.map((item) => (
+      const bank = saved.bank.filter((item) => !replacedEnglishIdSet.has(item.id)).map((item) => (
         item.question === legacySeedPrompts[item.id] && currentSeeds.has(item.id)
           ? currentSeeds.get(item.id)
           : item
@@ -54,15 +70,19 @@ export function loadAppState() {
       const visibleSeeds = initialData.filter((item) => !deletedContentIds.includes(item.id));
       return {
         bank: mergeQuestions(visibleSeeds, independentBank),
+        englishContentVersion: ENGLISH_CONTENT_VERSION,
         deletedContentIds,
-        mistakes: Array.isArray(saved.mistakes) ? saved.mistakes : [],
+        mistakes: (Array.isArray(saved.mistakes) ? saved.mistakes : [])
+          .filter((mistake) => !replacedEnglishIdSet.has(mistake.id)),
         masteredCards: (Array.isArray(saved.masteredCards) ? saved.masteredCards : [])
+          .filter((id) => !replacedEnglishIdSet.has(id))
           .filter((id) => !generatedCardIds.has(id)),
         cardProgress: Object.fromEntries(
-          Object.entries(cardProgress).filter(([id]) => !generatedCardIds.has(id)),
+          Object.entries(cardProgress).filter(([id]) => !replacedEnglishIdSet.has(id) && !generatedCardIds.has(id)),
         ),
         language: saved.language === "fr" ? "fr" : "en",
         theme: saved.theme === "light" ? "light" : "dark",
+        dailyReminder: normalizeDailyReminder(saved.dailyReminder),
         planStartDate: typeof saved.planStartDate === "string" ? saved.planStartDate : localDateKey(new Date()),
         activity: saved.activity && typeof saved.activity === "object" ? saved.activity : {},
         stats: saved.stats && typeof saved.stats === "object" ? saved.stats : { answered: 0, correct: 0 },
@@ -72,7 +92,7 @@ export function loadAppState() {
   } catch (error) {
     console.error("Could not read local app data:", error);
   }
-  return { bank: initialData, deletedContentIds: [], mistakes: [], masteredCards: [], cardProgress: {}, language: "en", theme: "dark", planStartDate: localDateKey(new Date()), activity: {}, stats: { answered: 0, correct: 0 }, dailyStats: {} };
+  return { bank: initialData, englishContentVersion: ENGLISH_CONTENT_VERSION, deletedContentIds: [], mistakes: [], masteredCards: [], cardProgress: {}, language: "en", theme: "dark", dailyReminder: normalizeDailyReminder(null), planStartDate: localDateKey(new Date()), activity: {}, stats: { answered: 0, correct: 0 }, dailyStats: {} };
 }
 
 export function saveAppState(state) {
