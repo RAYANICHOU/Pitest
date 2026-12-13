@@ -29,28 +29,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-self.addEventListener("push", (event) => {
-  const payload = event.data ? event.data.json() : {};
-  event.waitUntil(self.registration.showNotification(payload.title || "Pilot Prep", {
-    body: payload.body || "A short study session is waiting for you.",
-    icon: "/icon.svg",
-    badge: "/icon.svg",
-    tag: "pilot-prep-daily-reminder",
-    data: { url: payload.url || "/" },
-  }));
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const target = new URL(event.notification.data?.url || "/", self.location.origin);
-  if (target.origin !== self.location.origin) target.href = "/";
-  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
-    const appClient = clients.find((client) => new URL(client.url).origin === self.location.origin);
-    if (appClient) return appClient.focus().then(() => appClient.navigate(target.href));
-    return self.clients.openWindow(target.href);
-  }));
-});
-
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
   if (event.request.mode === "navigate") {

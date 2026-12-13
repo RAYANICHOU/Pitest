@@ -6,7 +6,6 @@ import { syncStudyBankToGitHub } from "../lib/githubSync.js";
 import { parseStudyContentImport } from "../lib/studyContentImport.js";
 import { resetProgress } from "../lib/storage.js";
 import { categoryLabel, t } from "../lib/i18n.js";
-import DailyReminderSettings from "./DailyReminderSettings.jsx";
 import ScientificTextarea from "./ScientificTextarea.jsx";
 
 const GITHUB_DESTINATION = {
@@ -39,7 +38,6 @@ export default function Settings({
   theme,
   onLanguageChange,
   onThemeChange,
-  onReminderChange,
   onSaveQuestions,
   onUpdateQuestion,
   onDeleteQuestion,
@@ -417,8 +415,6 @@ export default function Settings({
         </button>)}
       </div>
     </section>
-
-    <DailyReminderSettings reminder={data.dailyReminder} language={language} onChange={onReminderChange} />
 
     <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
       <button type="button" aria-expanded={addQuestionsOpen} aria-controls="add-questions-panel" onClick={() => setAddQuestionsOpen((open) => !open)} className="flex min-h-12 w-full items-center gap-3 text-left">

@@ -7,7 +7,7 @@ import ScientificTextarea from "./ScientificTextarea.jsx";
 
 const categories = ["Toutes", ...CATEGORIES];
 
-export default function Flashcards({ cards, masteredCards, cardProgress, language, onReview, onCoachContext }) {
+export default function Flashcards({ cards, masteredCards, cardProgress, language, onReview }) {
   const [category, setCategory] = useState("Toutes");
   const [showMastered, setShowMastered] = useState(false);
   const [flipped, setFlipped] = useState(false);
@@ -26,26 +26,6 @@ export default function Flashcards({ cards, masteredCards, cardProgress, languag
   const current = dueCards[index];
   const expectedAnswer = current?.explanation || "";
   const writtenAnswerMatches = writtenAnswer.trim().toLowerCase() === expectedAnswer.trim().toLowerCase();
-  useEffect(() => {
-    if (!current) {
-      onCoachContext(null);
-      return;
-    }
-
-    onCoachContext({
-      section: "cards",
-      item: {
-        type: "flashcard",
-        category: current.category,
-        question: current.question.slice(0, 1000),
-        options: [],
-        selectedAnswer: writtenAnswer.trim() ? writtenAnswer.slice(0, 1000) : null,
-        isMockExam: false,
-        expectedAnswer: flipped ? expectedAnswer.slice(0, 1000) : null,
-        explanation: flipped ? expectedAnswer.slice(0, 1000) : null,
-      },
-    });
-  }, [current, expectedAnswer, flipped, onCoachContext, writtenAnswer]);
   const nextDue = cards
     .filter((card) => category === "Toutes" || card.category === category)
     .map((card) => cardProgress[card.id]?.dueAt)

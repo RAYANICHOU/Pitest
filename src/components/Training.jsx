@@ -9,7 +9,7 @@ const filters = ["Toutes", ...CATEGORIES];
 const letters = ["A", "B", "C", "D"];
 const EXAM_DURATION_SECONDS = 30 * 60;
 
-export default function Training({ questions, mistakes, onAnswer, onSessionComplete, onSessionActive, onCoachContext, initialSession, language }) {
+export default function Training({ questions, mistakes, onAnswer, onSessionComplete, onSessionActive, initialSession, language }) {
   const [category, setCategory] = useState("Toutes");
   const [session, setSession] = useState(null);
   const [selected, setSelected] = useState(null);
@@ -100,26 +100,6 @@ export default function Training({ questions, mistakes, onAnswer, onSessionCompl
   const filtered = useMemo(() => category === "Toutes" ? questions : questions.filter((question) => question.category === category), [category, questions]);
   const current = session?.[index];
   const selectedChoice = current ? (exam ? answers[current.id] : selected) : null;
-  useEffect(() => {
-    if (!current) {
-      onCoachContext(null);
-      return;
-    }
-
-    onCoachContext({
-      section: "training",
-      item: {
-        type: "question",
-        category: current.category,
-        question: current.question.slice(0, 1000),
-        options: current.options.slice(0, 4).map((option) => option.slice(0, 250)),
-        selectedAnswer: selectedChoice == null ? null : current.options[selectedChoice]?.slice(0, 1000) || null,
-        isMockExam: exam,
-        expectedAnswer: exam ? null : current.options[current.answer]?.slice(0, 1000) || null,
-        explanation: exam ? null : current.explanation.slice(0, 1000),
-      },
-    });
-  }, [current, exam, onCoachContext, selectedChoice]);
   const complete = session && (exam ? examFinished : index >= session.length);
   const currentMistake = current ? mistakes.find((mistake) => mistake.id === current.id) : null;
   const score = exam

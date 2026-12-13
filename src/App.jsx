@@ -1,14 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Plane, Sparkles } from "lucide-react";
 import BottomNav from "./components/BottomNav.jsx";
 import Dashboard from "./components/Dashboard.jsx";
 import Training from "./components/Training.jsx";
 import Flashcards from "./components/Flashcards.jsx";
-import StudyCoach from "./components/StudyCoach.jsx";
 import Settings from "./components/Settings.jsx";
 import { loadAppState, saveAppState, mergeQuestions } from "./lib/storage.js";
 import { localDateKey } from "./lib/constants.js";
-import { reportDailyStudyActivity } from "./lib/dailyReminders.js";
 import { t } from "./lib/i18n.js";
 import { addDailyAnswer, addDailyFlashcardReview, addDailySession, getCardReviewSchedule, updateMistakeQueue } from "./lib/progress.js";
 import { shuffle } from "./lib/questionSelection.js";
@@ -19,28 +17,12 @@ function App() {
   const [trainingSession, setTrainingSession] = useState(null);
   const [trainingActive, setTrainingActive] = useState(false);
   const [notice, setNotice] = useState("");
-  const [studyContext, setStudyContext] = useState(null);
-  const reminderActivityDate = useRef("");
   const language = data.language === "fr" ? "fr" : "en";
   const theme = data.theme === "light" ? "light" : "dark";
-  const todayKey = localDateKey(new Date());
 
   useEffect(() => {
     try { saveAppState(data); } catch (error) { setNotice(error.message); }
   }, [data]);
-
-  useEffect(() => {
-    if (!data.dailyReminder?.enabled || !data.activity?.[todayKey]
-      || reminderActivityDate.current === todayKey) return;
-    reminderActivityDate.current = todayKey;
-    reportDailyStudyActivity(language).then((reported) => {
-      if (!reported) reminderActivityDate.current = "";
-    }).catch((error) => {
-      reminderActivityDate.current = "";
-      console.error("Could not sync daily study activity to the push server:", error);
-      setNotice(t(language, "Your study activity could not update today's reminder.", "Votre activité n'a pas pu mettre à jour le rappel du jour."));
-    });
-  }, [data.activity, data.dailyReminder?.enabled, data.dailyReminder?.time, language, todayKey]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -58,43 +40,6 @@ function App() {
 
   const questions = useMemo(() => data.bank.filter((item) => item.type === "qcm"), [data.bank]);
   const flashcards = useMemo(() => data.bank.filter((item) => item.type === "flashcard"), [data.bank]);
-  const coachProgress = useMemo(() => {
-    const answered = Number(data.stats?.answered) || 0;
-    const correct = Number(data.stats?.correct) || 0;
-    const subjects = Object.entries(data.stats?.byCategory || {})
-      .filter(([, stats]) => (Number(stats?.answered) || 0) > 0)
-      .map(([category, stats]) => ({
-        category,
-        answered: Number(stats.answered) || 0,
-        accuracyPercent: Math.round(((Number(stats.correct) || 0) / stats.answered) * 100),
-      }))
-      .sort((first, second) => first.accuracyPercent - second.accuracyPercent)
-      .slice(0, 6);
-    const reviewQuestions = (data.mistakes || [])
-      .map((mistake) => {
-        const question = questions.find((item) => item.id === mistake.id);
-        return question ? {
-          category: question.category,
-          question: question.question.slice(0, 600),
-          attempts: mistake.attempts || 0,
-        } : null;
-      })
-      .filter(Boolean)
-      .slice(0, 5);
-    const cardProgress = data.cardProgress || {};
-    const flashcardsDue = flashcards.filter((card) => (
-      !cardProgress[card.id] || cardProgress[card.id].dueAt <= Date.now()
-    )).length;
-
-    return {
-      totalAnswers: answered,
-      accuracyPercent: answered ? Math.round((correct / answered) * 100) : 0,
-      subjects,
-      reviewQuestions,
-      flashcardsDue,
-    };
-  }, [data.stats, data.mistakes, data.cardProgress, flashcards, questions]);
-
   const startSession = (ids, mode = "practice") => {
     const questionsById = new Map(questions.map((question) => [question.id, question]));
     const randomizedIds = shuffle(ids.map((id) => questionsById.get(id)).filter(Boolean))
@@ -264,27 +209,20 @@ function App() {
               <p className="text-sm font-bold tracking-wide text-white">PILOT <span className="text-sky-300">PREP</span></p>
             </div>
           </div>
-          <StudyCoach
-            language={language}
-            section={tab}
-            activeItem={studyContext?.section === tab ? studyContext.item : null}
-            progress={coachProgress}
-          />
           <div title={t(language, "30-day goal", "Objectif 30 jours")} className="flex shrink-0 items-center gap-1.5 rounded-full border border-sky-300/10 bg-sky-300/[0.06] px-3 py-1.5 text-[11px] font-semibold text-sky-200"><Sparkles size={13} /><span className="max-[400px]:hidden">{t(language, "30-day goal", "Objectif 30 jours")}</span></div>
         </header>
 
         {notice && <div role="alert" className="mx-4 mt-3 rounded-xl border border-rose-400/20 bg-rose-500/10 p-3 text-xs text-rose-200">{notice}</div>}
         <main className="min-h-[calc(100vh-138px)] px-4 pb-28 pt-5">
           {tab === "home" && <Dashboard data={data} questions={questions} language={language} onStart={startSession} onOpenTraining={() => { setTrainingSession(null); setTab("training"); }} />}
-          {tab === "training" && <Training key={trainingSession?.token || "lobby"} questions={questions} mistakes={data.mistakes} language={language} onAnswer={recordAnswer} onSessionComplete={recordSession} onSessionActive={setTrainingActive} onCoachContext={setStudyContext} initialSession={trainingSession} />}
-          {tab === "cards" && <Flashcards cards={flashcards} masteredCards={data.masteredCards} cardProgress={data.cardProgress || {}} language={language} onReview={reviewCard} onCoachContext={setStudyContext} />}
+          {tab === "training" && <Training key={trainingSession?.token || "lobby"} questions={questions} mistakes={data.mistakes} language={language} onAnswer={recordAnswer} onSessionComplete={recordSession} onSessionActive={setTrainingActive} initialSession={trainingSession} />}
+          {tab === "cards" && <Flashcards cards={flashcards} masteredCards={data.masteredCards} cardProgress={data.cardProgress || {}} language={language} onReview={reviewCard} />}
           {tab === "settings" && <Settings
             data={data}
             language={language}
             theme={theme}
             onLanguageChange={(next) => setData((current) => ({ ...current, language: next }))}
             onThemeChange={(next) => setData((current) => ({ ...current, theme: next }))}
-            onReminderChange={(dailyReminder) => setData((current) => ({ ...current, dailyReminder }))}
             onSaveQuestions={saveQuestions}
             onUpdateQuestion={updateManagedQuestion}
             onDeleteQuestion={deleteManagedQuestion}

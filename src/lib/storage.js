@@ -7,13 +7,6 @@ const ENGLISH_CONTENT_VERSION = 2;
 const ENGLISH_SEED_IDS = new Set(
   initialData.filter((item) => item.category === "Anglais").map((item) => item.id),
 );
-function normalizeDailyReminder(reminder) {
-  const time = typeof reminder?.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(reminder.time)
-    ? reminder.time
-    : "18:00";
-  return { enabled: reminder?.enabled === true, time };
-}
-
 const legacySeedPrompts = {
   "ma-01": "Un avion vole à 240 km/h pendant 1 h 30 min. Quelle distance parcourt-il sans vent ?",
   "ma-02": "Un avion vole à 300 km/h dans un vent de face de 40 km/h. Quelle est sa vitesse sol ?",
@@ -82,7 +75,6 @@ export function loadAppState() {
         ),
         language: saved.language === "fr" ? "fr" : "en",
         theme: saved.theme === "light" ? "light" : "dark",
-        dailyReminder: normalizeDailyReminder(saved.dailyReminder),
         planStartDate: typeof saved.planStartDate === "string" ? saved.planStartDate : localDateKey(new Date()),
         activity: saved.activity && typeof saved.activity === "object" ? saved.activity : {},
         stats: saved.stats && typeof saved.stats === "object" ? saved.stats : { answered: 0, correct: 0 },
@@ -92,7 +84,7 @@ export function loadAppState() {
   } catch (error) {
     console.error("Could not read local app data:", error);
   }
-  return { bank: initialData, englishContentVersion: ENGLISH_CONTENT_VERSION, deletedContentIds: [], mistakes: [], masteredCards: [], cardProgress: {}, language: "en", theme: "dark", dailyReminder: normalizeDailyReminder(null), planStartDate: localDateKey(new Date()), activity: {}, stats: { answered: 0, correct: 0 }, dailyStats: {} };
+  return { bank: initialData, englishContentVersion: ENGLISH_CONTENT_VERSION, deletedContentIds: [], mistakes: [], masteredCards: [], cardProgress: {}, language: "en", theme: "dark", planStartDate: localDateKey(new Date()), activity: {}, stats: { answered: 0, correct: 0 }, dailyStats: {} };
 }
 
 export function saveAppState(state) {
