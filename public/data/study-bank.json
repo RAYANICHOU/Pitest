@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "en-cockpit-01",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Which phrase is a synonym for “cockpit”?",
+    "options": [
+      "Flight deck",
+      "Passenger cabin",
+      "Cargo hold",
+      "Tail cone"
+    ],
+    "answer": 0,
+    "explanation": "“Flight deck” is another name for the cockpit—the pilots' working area. (Poste de pilotage.)"
+  },
+  {
+    "id": "en-cockpit-02",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Which word is closest in meaning to “aircraft”?",
+    "options": [
+      "Runway",
+      "Plane",
+      "Airport",
+      "Crew"
+    ],
+    "answer": 1,
+    "explanation": "“Plane” is a common synonym for “aircraft”. (Plane = avion.)"
+  },
+  {
+    "id": "en-cockpit-03",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "In aviation, “altitude” means the aircraft's…",
+    "options": [
+      "Speed through the air",
+      "Direction of travel",
+      "Height above sea level",
+      "Distance from the runway"
+    ],
+    "answer": 2,
+    "explanation": "Altitude is height above a reference level, usually sea level. (Altitude = hauteur.)"
+  },
+  {
+    "id": "en-cockpit-04",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Which verb is closest in meaning to “to climb” in aviation?",
+    "options": [
+      "Descend",
+      "Taxi",
+      "Land",
+      "Ascend"
+    ],
+    "answer": 3,
+    "explanation": "To climb is to ascend or gain altitude. (Climb = monter ; ascend = prendre de l'altitude.)"
+  },
+  {
+    "id": "en-cockpit-05",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "If a pilot is told to “descend”, what should the aircraft do?",
+    "options": [
+      "Lose altitude",
+      "Gain altitude",
+      "Turn on the ground",
+      "Increase its heading"
+    ],
+    "answer": 0,
+    "explanation": "To descend means to move to a lower altitude; it is the opposite of “climb”. (Descend = descendre.)"
+  },
+  {
+    "id": "en-cockpit-06",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "What does “read back the instruction” mean?",
+    "options": [
+      "Read it silently",
+      "Repeat it so it can be checked",
+      "Write it down after landing",
+      "Change radio frequency"
+    ],
+    "answer": 1,
+    "explanation": "To read back is to repeat a radio instruction or clearance to confirm it was understood. (Répéter une instruction.)"
+  },
+  {
+    "id": "en-cockpit-07",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "A controller says “stand by”. What does the pilot need to do?",
+    "options": [
+      "Begin the take-off",
+      "Switch off the radio",
+      "Wait for further instructions",
+      "Change altitude immediately"
+    ],
+    "answer": 2,
+    "explanation": "“Stand by” means wait; the controller will usually speak again shortly. (Restez en attente.)"
+  },
+  {
+    "id": "en-cockpit-08",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "“Maintain heading 270” means…",
+    "options": [
+      "Descend to 270 feet",
+      "Turn 270 degrees to the left",
+      "Reduce speed to 270 knots",
+      "Keep flying in the same direction"
+    ],
+    "answer": 3,
+    "explanation": "To maintain a heading is to keep the aircraft pointing in that direction. (Maintenir le cap.)"
+  },
+  {
+    "id": "en-cockpit-09",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "What does “retract the landing gear” mean?",
+    "options": [
+      "Pull the wheels and supports into the aircraft",
+      "Lower the cabin steps",
+      "Extend the flaps fully",
+      "Switch off the engines"
+    ],
+    "answer": 0,
+    "explanation": "To retract is to draw something back; here, the landing gear is stowed after take-off. (Rentrer le train d'atterrissage.)"
+  },
+  {
+    "id": "en-cockpit-10",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Which phrase is closest in meaning to “throttle”?",
+    "options": [
+      "Altitude display",
+      "Engine power control",
+      "Radio panel",
+      "Landing-gear door"
+    ],
+    "answer": 1,
+    "explanation": "The throttle is the cockpit control used to adjust engine power. (Manette des gaz.)"
+  },
+  {
+    "id": "en-cockpit-11",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "A “runway” is best described as…",
+    "options": [
+      "The passenger seating area",
+      "A path used only by cars",
+      "A strip used for take-off and landing",
+      "A panel above the pilots"
+    ],
+    "answer": 2,
+    "explanation": "A runway is the strip where aircraft take off and land. (Piste.)"
+  },
+  {
+    "id": "en-cockpit-12",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "In “cleared for take-off”, what does “cleared” mean?",
+    "options": [
+      "Asked to wait",
+      "Required to turn around",
+      "Ready to descend",
+      "Officially permitted"
+    ],
+    "answer": 3,
+    "explanation": "A take-off clearance is the controller's official permission to take off. (Autorisé à décoller.)"
+  },
+  {
+    "id": "fc-en-cockpit-01",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What is another name for the “cockpit”?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Flight deck"
+  },
+  {
+    "id": "fc-en-cockpit-02",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What is a common synonym for “aircraft”?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Plane"
+  },
+  {
+    "id": "fc-en-cockpit-03",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What does “altitude” mean?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Height above sea level"
+  },
+  {
+    "id": "fc-en-cockpit-04",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "Give a synonym for “climb” in an aviation context.",
+    "options": [],
+    "answer": 0,
+    "explanation": "Ascend"
+  },
+  {
+    "id": "fc-en-cockpit-05",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What is the opposite of “descend”?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Climb"
+  },
+  {
+    "id": "fc-en-cockpit-06",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What should you do when air traffic control says “stand by”?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Wait for further instructions"
+  },
+  {
+    "id": "fc-en-cockpit-07",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What does “read back the clearance” mean?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Repeat the clearance"
+  },
+  {
+    "id": "fc-en-cockpit-08",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "What does “maintain heading” mean?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Keep the same direction"
+  },
+  {
+    "id": "pdf-2zm6s5",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "IMPASSE",
+    "options": [
+      "Imposter",
+      "Post",
+      "Done",
+      "standoff"
+    ],
+    "answer": 3,
+    "explanation": "Bloquage, situation de statut quo"
+  },
+  {
+    "id": "pdf-i2xrs5",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "AROUSE",
+    "options": [
+      "Round",
+      "Rise",
+      "Stimulate",
+      "Fear"
+    ],
+    "answer": 2,
+    "explanation": "Le lien entre arouse et stimulate repose sur l'idée commune de déclencher une réaction ou de sortir d'un état passif pour passer à un état actif."
+  },
+  {
+    "id": "pdf-bht0wc",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "PROBE",
+    "options": [
+      "Search",
+      "Probable",
+      "Robe",
+      "Right"
+    ],
+    "answer": 0,
+    "explanation": "Probe and search both mean to look for or to explore, but they differ in the depth and the goal of the search. Search refers to a general look to find something or someone, whereas probe implies examining deeply to uncover the hidden truth."
+  },
+  {
+    "id": "pdf-1fqppaf",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "SPURN",
+    "options": [
+      "Acceptance",
+      "Large",
+      "sounded",
+      "rejected"
+    ],
+    "answer": 3,
+    "explanation": "Spurn and reject both mean to refuse or to turn down, but spurn is much stronger and implies contempt or disdain. (Note: rejected is the past tense of reject, and its past-tense equivalent is spurned)."
+  },
+  {
+    "id": "pdf-1jsdhe0",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "PONDER",
+    "options": [
+      "Consider",
+      "Peace",
+      "Fine",
+      "Paint"
+    ],
+    "answer": 0,
+    "explanation": " connection between ponder and consider lies in the shared idea of focusing your attention on an idea and analyzing a situation before forming an opinion or making a decision.\nIn both cases, the mind examines a subject from different angles rather than reacting impulsively."
+  },
+  {
+    "id": "pdf-evnw4o",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "ENVISAGE",
+    "options": [
+      "Envy",
+      "Visualize",
+      "Savage",
+      "Visual"
+    ],
+    "answer": 1,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-ljv0o8",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "TREAT",
+    "options": [
+      "Maintain",
+      "Team",
+      "Tear",
+      "Extravagance"
+    ],
+    "answer": 0,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-1mebiun",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "FOUL",
+    "options": [
+      "Soiled",
+      "Clarity",
+      "Fear",
+      "Dear"
+    ],
+    "answer": 0,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-17yqbe8",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "PRUNE",
+    "options": [
+      "Prudent",
+      "Pour",
+      "Gain",
+      "Trim"
+    ],
+    "answer": 3,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-xphv7g",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "POMP",
+    "options": [
+      "Spectacle",
+      "Possess",
+      "Rise",
+      "Fain"
+    ],
+    "answer": 0,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-ss8hlj",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "DREAD",
+    "options": [
+      "Fear",
+      "Greed",
+      "Bear",
+      "More"
+    ],
+    "answer": 0,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-1p52yly",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "RESOLUTE",
+    "options": [
+      "Feeble",
+      "Firm",
+      "Resort",
+      "Tout"
+    ],
+    "answer": 1,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-iv99ya",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "He has recently ............ drawing to make himself relaxed.",
+    "options": [
+      "Adopted",
+      "Relinquished",
+      "Adjusted",
+      "Benefited"
+    ],
+    "answer": 0,
+    "explanation": "\"Adopted drawing\" signifie qu'il a adopté le dessin comme activité pour se détendre."
+  },
+  {
+    "id": "pdf-18isvjp",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Lots of .......... crafts like weaving are slowly being revived.",
+    "options": [
+      "Habitual",
+      "Vivid",
+      "Hard",
+      "Traditional"
+    ],
+    "answer": 3,
+    "explanation": "Les tissages sont des objets d'artisanat traditionnel (\"traditional crafts\")."
+  },
+  {
+    "id": "pdf-1dnif0t",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "I ............ whether our opponent company will make any profit at all.",
+    "options": [
+      "Expect",
+      "Claim",
+      "Doubt",
+      "Admit"
+    ],
+    "answer": 2,
+    "explanation": "\"I doubt whether...\" exprime le doute quant à la rentabilité de l'entreprise concurrente."
+  },
+  {
+    "id": "pdf-gz2hx8",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "The rise in the prices ............... her to sell her share for a nice profit.",
+    "options": [
+      "Achieved",
+      "Annoyed",
+      "Meditated",
+      "Advised"
+    ],
+    "answer": 3,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-1614jkx",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Should that company wish to attract workers, it ought to ........... the pay.",
+    "options": [
+      "Lower",
+      "Raise",
+      "Spread",
+      "Rise"
+    ],
+    "answer": 1,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-12aa8me",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "The kidney transplant operation was .............. complicated, so the operating\nteam had to take special care to ensure its success.",
+    "options": [
+      "Slightly",
+      "Nearly",
+      "Immediately",
+      "Extremely"
+    ],
+    "answer": 3,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-9ys8uk",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Before the invention of refrigeration, the ............. of fish and meat must have\nbeen a problem.",
+    "options": [
+      "Treatment",
+      "Preservation",
+      "Addition",
+      "Presentation"
+    ],
+    "answer": 1,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-1s9vr4",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "The police finally arrested the ............... criminal.",
+    "options": [
+      "Famous",
+      "renowned",
+      "respectable",
+      "notorious"
+    ],
+    "answer": 3,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-m25092",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "I had to brake suddenly when the other driver didn't signal to show\nhis ........... to turn left.",
+    "options": [
+      "Plan",
+      "Intention",
+      "Promise",
+      "Precaution"
+    ],
+    "answer": 1,
+    "explanation": "Ne pas signaler son intention de tourner (\"intention to turn left\")"
+  },
+  {
+    "id": "pdf-nl5vny",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "We are not sure that he will be able to ......... the shock of going bankrupt.",
+    "options": [
+      "Get over",
+      "Put through",
+      "Take up",
+      "Depend upon"
+    ],
+    "answer": 0,
+    "explanation": "\"Get over the shock\" signifie surmonter le choc de la faillite"
+  },
+  {
+    "id": "pdf-li3hvg",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "He should spend nearly two years working in Asia so that he can discover\nhow things ........ overseas.",
+    "options": [
+      "Manage",
+      "Execute",
+      "Operate",
+      "Propose 2"
+    ],
+    "answer": 2,
+    "explanation": "Découvrir comment les choses fonctionnent / s'opèrent à l'étranger (\"how things operate overseas\")"
+  },
+  {
+    "id": "pdf-o7hm6y",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Do you realize that it takes years to ............... as a teacher?",
+    "options": [
+      "Qualify",
+      "Complete",
+      "Accept",
+      "Regard"
+    ],
+    "answer": 0,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-13df8y7",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "Because the water there is ............., the area has been evacuated based on an\nofficial decree.",
+    "options": [
+      "Purified",
+      "diverted",
+      "predicted",
+      "contaminated"
+    ],
+    "answer": 3,
+    "explanation": "Extracted from a PDF. Explanation to be added."
+  },
+  {
+    "id": "pdf-1ltys5y",
+    "category": "Anglais",
+    "type": "qcm",
+    "question": "The accident would not have occurred but the truck driver had been ............ .",
+    "options": [
+      "Alert",
+      "Negligent",
+      "Careful",
+      "Discrete"
+    ],
+    "answer": 1,
+    "explanation": "L'accident n'aurait pas eu lieu si le chauffeur n'avait pas été négligent (\"had been negligent\")."
+  },
+  {
+    "id": "flashcard-d42b8644-e985-471b-9e24-f350e5c81353",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Formule de la vitesse moyenne",
+    "options": [],
+    "answer": 0,
+    "explanation": "Vmoy = (2 v1.v2) / v1+v2"
+  },
+  {
+    "id": "flashcard-d340318e-031a-467b-bba4-ebf76d935d56",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Formule de la vitesse angulaire",
+    "options": [],
+    "answer": 0,
+    "explanation": "w = V/r"
+  },
+  {
+    "id": "flashcard-afd5a2ea-f357-4eae-af00-6accc511bd90",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Expression générale de la force normale et de la force de frottement pour un objet de masse M posé sur un angle incliné",
+    "options": [],
+    "answer": 0,
+    "explanation": "f = u . mg cos(O)\nAvec F = mg cos (O)"
+  },
+  {
+    "id": "flashcard-2a29802c-2ec3-4942-88c2-39b658adfb2f",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Formule générale du travail mécanique effectué par une force agissant dans la direction d’un déplacement d",
+    "options": [],
+    "answer": 0,
+    "explanation": "W = F . d. Cos (alpha)"
+  },
+  {
+    "id": "flashcard-1fa1be49-195b-4636-88ac-135a58ee7146",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Relation dynamique fondamentale de newton pour un system en mouvement vertical accéléré de masse m et d’accélération à",
+    "options": [],
+    "answer": 0,
+    "explanation": "T - mg = m . a"
+  },
+  {
+    "id": "flashcard-7d9c73e1-557b-4d73-a4bf-f4239730c51f",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Condition de perpendiculaire de deux droites",
+    "options": [],
+    "answer": 0,
+    "explanation": "m1 x m2 = -1"
+  },
+  {
+    "id": "flashcard-fac0f3c9-1109-4464-8e2b-7dc4229f7bf5",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Intersection de parabole",
+    "options": [],
+    "answer": 0,
+    "explanation": "Poser à ax2 + bx + c = mx+p"
+  },
+  {
+    "id": "flashcard-bb9b2bed-8120-4f77-9523-f29e1bf3a9c4",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Racines d’un polynôme",
+    "options": [],
+    "answer": 0,
+    "explanation": "Si P(a) = 0, alors (x-a) est un facteur exact du polynôme"
+  },
+  {
+    "id": "flashcard-34109537-1ded-4aa6-b77a-5372a9af9dc6",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Diagonale d’un rectangle inscrit dans un cercle",
+    "options": [],
+    "answer": 0,
+    "explanation": "D = √(L²+W²) = 2 r"
+  },
+  {
+    "id": "flashcard-9bcf1a9f-2e03-4a19-ae47-c93bdab7d29b",
+    "category": "Mécanique",
+    "type": "flashcard",
+    "question": "Avantage mécanique de poulies suspendues",
+    "options": [],
+    "answer": 0,
+    "explanation": "Diviser le poids par le nombre de brins verticaux"
+  },
+  {
+    "id": "flashcard-592f3101-9909-4654-b3b3-5627bed7fd60",
+    "category": "Mécanique",
+    "type": "flashcard",
+    "question": "Transmission des engrenages en contact direct",
+    "options": [],
+    "answer": 0,
+    "explanation": "Inversion systématique du sens de rotation"
+  },
+  {
+    "id": "flashcard-fc20fcf1-de61-4b82-bece-631cbd67b0c4",
+    "category": "Mécanique",
+    "type": "flashcard",
+    "question": "Transmission par courroie simple",
+    "options": [],
+    "answer": 0,
+    "explanation": "Les poulies tournent dans le même sens"
+  },
+  {
+    "id": "flashcard-af2f302b-1c30-4e0a-b715-b2fcbd9ad676",
+    "category": "Mécanique",
+    "type": "flashcard",
+    "question": "Moi des moments",
+    "options": [],
+    "answer": 0,
+    "explanation": "F1 d1 = F2 d2"
+  },
+  {
+    "id": "flashcard-88729379-a697-44f8-bc1e-89d19da06ddd",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Équation de droite",
+    "options": [],
+    "answer": 0,
+    "explanation": "y = mx+ b où b est la pente"
+  },
+  {
+    "id": "flashcard-11e90aa4-d280-4252-a9de-189801337402",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Circonference",
+    "options": [],
+    "answer": 0,
+    "explanation": "2Pi.r"
+  },
+  {
+    "id": "flashcard-6950bc3b-705c-41b0-86be-40188be7029d",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Formule de la circonférence en fonction de la vitesse",
+    "options": [],
+    "answer": 0,
+    "explanation": "V = C . Rpm \n\nAvec C = 2pi.r la circonférence \nV= 2pi.r . Rpm"
+  },
+  {
+    "id": "flashcard-32b5f9a3-152c-4844-9743-2930a23e0c6c",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Formule chute libre",
+    "options": [],
+    "answer": 0,
+    "explanation": "h = 1/2g ( t au carré )"
+  },
+  {
+    "id": "flashcard-b8e9d0e3-d90f-49b7-8dda-a38560215002",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Accélération et vitesse",
+    "options": [],
+    "answer": 0,
+    "explanation": "v=v0+at\nd= v0t + 1/2 a(t)au carré"
+  },
+  {
+    "id": "flashcard-181aa47a-eb6b-401e-9c7f-102effeccc4a",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Vitesse linéaire et vitesse angulaire",
+    "options": [],
+    "answer": 0,
+    "explanation": "V = w+r"
+  },
+  {
+    "id": "flashcard-7f490a5b-2971-44d6-b866-430614d1056b",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Rapport des vitesses et des tailles d'engrenages / poulies",
+    "options": [],
+    "answer": 0,
+    "explanation": "w1 . N1 = w2. N2"
+  },
+  {
+    "id": "flashcard-fcc9336e-dda8-4b17-9cb8-3920e4750932",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Principe des moments d’une force",
+    "options": [],
+    "answer": 0,
+    "explanation": "F1 . d1 = F2 . d2"
+  },
+  {
+    "id": "flashcard-06418053-825a-421b-8b61-2371626aa476",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Comment relier la masse, le volume et la densité d'un composant ?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Masse = volume x densité"
+  },
+  {
+    "id": "flashcard-214a4e22-eea0-43a0-8ecf-1fddb8406d7c",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Quelle est la relation fondamentale reliant la distance d, la vitesse propre v, la vitesse du vent w et le temps t lors d'un vol avec/contre le vent ?",
+    "options": [],
+    "answer": 0,
+    "explanation": "Avec le vent : D = (v+w) . t1 \nContre le vent : D = (v -w) . t2"
+  },
+  {
+    "id": "flashcard-69e698e3-1d83-41dd-8ddf-619595b47873",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Périmètre d’un rectangle",
+    "options": [],
+    "answer": 0,
+    "explanation": "P = 2 (L+W)"
+  },
+  {
+    "id": "flashcard-94cfed36-d899-4880-a007-55aa43188096",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Aire d’un rectangle",
+    "options": [],
+    "answer": 0,
+    "explanation": "A = L × l"
+  },
+  {
+    "id": "flashcard-c520221a-ac58-4603-9d11-08a2ac0661ca",
+    "category": "Anglais",
+    "type": "flashcard",
+    "question": "La puissance en fonction du travail d’une force",
+    "options": [],
+    "answer": 0,
+    "explanation": "P = w / t"
+  },
+  {
+    "id": "flashcard-973b7f6e-7841-4712-b7b3-e347bb2be7f3",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Nombre de tours d’une sphère",
+    "options": [],
+    "answer": 0,
+    "explanation": "N = D/P avec D la distance parcourue et P le périmètre ou la circonférence."
+  },
+  {
+    "id": "flashcard-2d74ec3c-e8a6-47e8-ab44-ab90fca09ffc",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Expression de la période en fonction de la fréquence",
+    "options": [],
+    "answer": 0,
+    "explanation": "La période et la fréquences sont inverses \nT = 1÷F \nF = 1÷T"
+  },
+  {
+    "id": "flashcard-e505c25b-2192-4fb8-b3a6-379e5c67d3f8",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Relation entre la vitesse et l’accélération, indépendamment du temps",
+    "options": [],
+    "answer": 0,
+    "explanation": "Vf² = Vi²+2a.d"
+  },
+  {
+    "id": "flashcard-1d799d23-a106-457d-bbe1-816d22e0b6f6",
+    "category": "Maths",
+    "type": "flashcard",
+    "question": "Conversion mile en km",
+    "options": [],
+    "answer": 0,
+    "explanation": "1 mile =1,609 kilomètre"
+  },
+  {
+    "id": "pdf-90z3uc",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "At a high school game the price of admission was $0.25 for each adult and $0.10 for each\nchild. If 397 persons attended the game and the gate receipts add up to $56.80, how many\nadults attended?",
+    "options": [
+      "114",
+      "283",
+      "252",
+      "125"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1rjnjx8",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "A plane has airspeed of 300km/hr. It flies directly into a head wind for 48 min and\nreturns along the same route in 42 min. What is the wind speed in km/hr?",
+    "options": [
+      "375",
+      "429",
+      "60",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-a795gp",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "Rectangle ABCD is inscribed in the circle shown below. If the length of side AB is 5 and\nthe length of side BC is 12 , what is the area of the shaded region?",
+    "options": [
+      "40.8",
+      "53.1",
+      "72.7",
+      "78.5"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-r1swdk",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "A train usually makes its run in 2hour25minutes at an average speed of 63mile/h. How\nlong would it take if the speed were reduced to 51mile/h?",
+    "options": [
+      "3h 25m",
+      "3h 35m",
+      "2h 09m",
+      "2h 59m"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1j7y7xx",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "Two stations A and B are at a distance of 80 km from each other. An automobile starts\nfrom A and a bus starts from B at the same time. If they travel in the same direction, they\nmeet after 4 hours and if they travel towards each other, they meet after one hour. What\nis the speed of the automobile?",
+    "options": [
+      "30",
+      "40",
+      "50",
+      "60 E. 35"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1cyo3q6",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "What is the speed of the bus?",
+    "options": [
+      "30",
+      "40",
+      "50",
+      "60 E. 35"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-tkwjyt",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "The numbers x , y , z and w have an average equal to 25. The average of\nx , y and z is equal to 27. Find w.",
+    "options": [
+      "23",
+      "19",
+      "25",
+      "29"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-auxro1",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "Find the length and width of a rectangle that has a length 3 meters more\nthan its width and a perimeter equal in value to its area ?",
+    "options": [
+      "L = 2, W= 3",
+      "L =6, W= 3",
+      "L = 3, W = 2",
+      "L = 5, W = 3 7"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1p8t4k8",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "Given the symmetric shape below with a known perimeter of 77, find the\narea of the shape .",
+    "options": [
+      "289.84",
+      "238 .45",
+      "345.5",
+      "200"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-qf38l3",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "A real estate agent received a 6% commission on the selling price of a\nhouse. If his commission was $8,880, what was the selling price of the\nhouse?",
+    "options": [
+      "$ 53280",
+      "$ 1480",
+      "$ 148,000",
+      "$ 8880"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1e5cq7g",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "If a tire rotates at 400 revolutions per minute when the car is traveling\n72km/h, what is the circumference of the tire?",
+    "options": [
+      "0.3meters",
+      "333.3meters",
+      "3meters",
+      "33.3meters"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1rtsnpd",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "In a shop, the cost of 4 shirts, 4 pairs of trousers and 2 hats is $560. The\ncost of 9 shirts, 9 pairs of trousers and 6 hats is $1,290. What is the total\ncost of 1 shirt, 1 pair of trousers and 1 hat?",
+    "options": [
+      "$150",
+      "$170",
+      "$200",
+      "$250"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-17c61s5",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "An airplane flies against the wind from A to B in 8 hours. The same\nairplane returns from B to A, in the same direction as the wind, in 7 hours.\nFind the ratio of the speed of the airplane (in still air) to the speed of the\nwind.",
+    "options": [
+      "0.06",
+      "15",
+      "8/7",
+      "none 2"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-73u2gs",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "Factor the expression 6x - 13x + 5",
+    "options": [
+      "(3x - 4)(2x - 1)",
+      "(2x - 5)(2x - 1)",
+      "(x - 5)(2x - 1)",
+      "(3x - 5)(2x - 1) 3 2"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-sohk9t",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "Find all zeros of the polynomial P(x) = x - 3x - 10x + 24 knowing that x =\n2 is a zero of the polynomial.",
+    "options": [
+      "4 , -3 and -2",
+      "4 , 3 and 2",
+      "4 , -3 and 2",
+      "-4 , -3 and 2"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1lh6kd7",
+    "category": "Maths",
+    "type": "qcm",
+    "question": "If x is an integer, what is the greatest value of x which satisfies 5 < 2x + 2\n< 9?",
+    "options": [
+      "3",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1jl0dyw",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A person goes out for a bike ride to a nearby town. A record of the\ntrip is as follows: 30 minutes at 30 km/hour, 15 minutes at 40 km/h,\n5 minutes at 0 km/h for a break, and 20 minutes at 15 km/h. What\nis the distance the person traveled?",
+    "options": [
+      "1800km",
+      "30km",
+      "300km",
+      "180km"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-yr7jcm",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A car travels up a hill at a constant speed of 37 km/h and returns\ndown the hill at a constant speed of 66 km/h. calculate the average\nspeed for the whole trip.",
+    "options": [
+      "47.4km/h",
+      "51.5km/h",
+      "40km/hr",
+      "45km/hr"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-109ra47",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A 8 kg block is at rest on a horizontal floor. If you push horizontally\non the 8 kg block with a force of 20 N, it just starts to move.",
+    "options": [
+      "0.11",
+      "0.022",
+      "0.31",
+      "0.255"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-pfpi34",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "It takes you 9.5 minutes to walk with an average velocity of 1.2 m/s\nto the north from the bus stop to museum entrance. What is your\ndisplacement?",
+    "options": [
+      "11.4m",
+      "72m",
+      "5415m",
+      "541.5m 10"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-13stbz0",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "Nerve impulses typically travel through the body at about 150\nmiles/hour. Imagine dropping a brick from one meter onto your big\ntoe. Compare the time it takes for the brick to fall with the time it\ntakes for the signal to get from your toe to your brain. Assume you\n2\nare 1 meter tall.( take g = 9.8m/s )",
+    "options": [
+      "It takes 17.3 times longer for the brick to fall than it takes for the signal to reach your brain.",
+      "It takes 20 times longer for the brick to fall than it takes for the signal to reach your brain.",
+      "It takes 15.3 times longer for the brick to fall than it takes for the signal to reach your brain.",
+      "None."
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-lppvg6",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "As part a of the drawing shown, two blocks are connected by a\nrope that passes over a set of pulleys. The block 1 has a weight of\n400 N, and the block 2 has a weight of 600 N. The rope and the\npulleys are mass less and there is no friction. What is the\nacceleration of the lighter block?",
+    "options": [
+      "2.5m/s",
+      "1.96m/s",
+      "3.96m/s",
+      "3m/s"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-pbjvxl",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A car is initially traveling due north at 23 m/s. Find the velocity of\n2\nthe car after 4 s if its acceleration is 2m/s due north.",
+    "options": [
+      "46m/s",
+      "36m/s",
+      "15m/s",
+      "31m/s"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-jmzgo5",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "If a 5 tons beam is raised 6 meters in 6 seconds, what is the work\ndone?",
+    "options": [
+      "1,764,000J",
+      "294,000J",
+      "2,940,000J",
+      "176,400J 11"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-ag1dc8",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A bicycle is moving at 10 m/s. What is the angular speed of its tires\nif their radius is 30 cm?",
+    "options": [
+      "300rad/sec",
+      "30rad/sec",
+      "9000rad/sec",
+      "33rad/sec"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-18829a9",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A soccer ball of diameter 35 cm rolls without slipping at a linear\nspeed of 2 m/s. Though how many revolutions has the soccer ball\nturned as it moves a linear distance of 20 m?",
+    "options": [
+      "1400 turns",
+      "350 turns",
+      "18 turns",
+      "180turns"
+    ],
+    "answer": 2,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-15z769f",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A block of mass 5 kg lies on a horizontal table. The block is at rest.\nThe only forces acting on the block are the force due to gravity and\nthe normal force from the table. What is the magnitude of the\n2\nfriction force? (take g= 9.8m/s )",
+    "options": [
+      "49N",
+      "10N",
+      "4.9N",
+      "None"
+    ],
+    "answer": 3,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1uj4713",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A car (m=2000 kg) is parked on a road that rises 20 degrees above\nthe horizontal. What are the magnitudes of (1) the normal force and\n(2) the static frictional force respectively that the ground exerts on\nthe tires? (given sine20 = 0.342), and cosine20= 0.939)\n4 3 3 4",
+    "options": [
+      "1.8X10 N, 6.7X10 N",
+      "6.7X10 N, 1.8X10 N 4 3",
+      "3.4X10 , 2.8X10 N",
+      "None"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-k1wygq",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A child throws a ball downward from a tall building. Note that the\nball is thrown, not dropped and disregard air resistance. What is the\nacceleration of the ball immediately after it leaves the child's hand?\n2",
+    "options": [
+      "9.8m/s",
+      "the initial velocity of the ball must be known to determine its acceleration",
+      "both the initial and final velocities must be known to determine its acceleration",
+      "all the mass, the initial and final velocities must be known to determine its acceleration"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1ctd755",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "The tips of the blades in a food blender are moving with a speed of\n20 m/s in a circle that has a radius of 0.06 m. How much time does\nit take for the blades to make one revolution?",
+    "options": [
+      "0.38sec",
+      "0.019sec",
+      "2sec",
+      "0.2sec"
+    ],
+    "answer": 1,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "pdf-1o93vh7",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "An aircraft has a lift-off of speed, 120km/h. What minimum constant\nacceleration does the aircraft require if it is to be airborne after a\ntakeoff run of 240m?",
+    "options": [
+      "2.3m/s",
+      "3.2m/s",
+      "33m/s",
+      "23m/s 12"
+    ],
+    "answer": 0,
+    "explanation": "Question extraite d'un PDF. Explication à compléter."
+  },
+  {
+    "id": "flashcard-e4e19029-c39f-467a-9200-bc23915ebda2",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Relation entre le travail et l’énergie potentielle de pesanteur",
+    "options": [],
+    "answer": 0,
+    "explanation": "W = F.d = P.h = mgh"
+  },
+  {
+    "id": "flashcard-b33cbbbb-caca-429b-b4c8-bb5ea04be503",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Deuxième loi de newton",
+    "options": [],
+    "answer": 0,
+    "explanation": "a = - F÷m"
+  },
+  {
+    "id": "flashcard-e3429c27-1e1c-44e7-9254-9c68a805ab0f",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Équation horaire de la position",
+    "options": [],
+    "answer": 0,
+    "explanation": "d = Vo.t + 1/2 a(t)²"
+  },
+  {
+    "id": "flashcard-c50edd5a-c260-4a04-a502-986a77d0419a",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Théorème de l’énergie mécanique",
+    "options": [],
+    "answer": 0,
+    "explanation": "Énergie finale = Énergie initiale + W (forces non conservatrices)"
+  },
+  {
+    "id": "manual-46c182f3-6a66-421b-886e-92166678a06e",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A car starts from rest and accelerates at 4m/s2 through a distance of 20m. How fast is going ?",
+    "options": [
+      "24.5 m/s",
+      "12.6 m/s",
+      "20.8 m/s",
+      "None"
+    ],
+    "answer": 1,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "manual-ad5e439e-1c8b-4795-8f1a-2ef4085b5586",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "In order for a work to be done the direction of the of the component force and the\ndisplacement should be",
+    "options": [
+      "In the opposite direction",
+      "In the same direction",
+      "Perpendicular to each other",
+      "-"
+    ],
+    "answer": 1,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "manual-3ee3d53d-83de-4f68-94b7-b6d15d2abc8c",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "Power is",
+    "options": [
+      "the rate of doing work",
+      "P= work done/time taken",
+      "Both",
+      "-"
+    ],
+    "answer": 2,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "manual-943fc065-2a38-48fa-a77b-7a9ef894b9ea",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "The brakes of a 100Kg automobile can exert a retarding force of 4000 N. Find the distance\nthe car will move before stopping if it is travelling at the rate of 25m/s when the brakes are applied.",
+    "options": [
+      "5.4 m",
+      "1.7 m",
+      "7.8 m",
+      "-"
+    ],
+    "answer": 2,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "manual-2ff6f440-ed77-4bf6-8d35-dfc42e890547",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "How large a force is needed to accelerate a 2000 kg car from rest to speed of 16m/s in a\ndistance of 80m? Assume that an average friction force of 500N opposes the motion.",
+    "options": [
+      "3700 N",
+      "3200 N",
+      "4520 N",
+      "-"
+    ],
+    "answer": 0,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "manual-9365b7a6-77d5-4997-8b66-0155cb967fbe",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "A 0.2 kg ball is dropped from a building which is 20m high. The kinetic energy just before\nit strikes the ground is (ignore air friction)",
+    "options": [
+      "45 J",
+      "20 J",
+      "40 J",
+      "-"
+    ],
+    "answer": 2,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "manual-115d7465-09b6-4e7f-a2cf-16954ca70700",
+    "category": "Physique",
+    "type": "qcm",
+    "question": "The transfer of heat energy from one place to another by the actual movement of heated\nfluids is called",
+    "options": [
+      "Conduction",
+      "Convection",
+      "Radiation",
+      "-"
+    ],
+    "answer": 1,
+    "explanation": "Question ajoutée manuellement. Explication à compléter."
+  },
+  {
+    "id": "flashcard-0aa93951-8f80-4782-9bae-2c76fa0ba542",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Période de révolution",
+    "options": [],
+    "answer": 0,
+    "explanation": "T = (2pi.r) / v"
+  },
+  {
+    "id": "flashcard-2fdd13a4-d14b-4fe0-a7be-b8378aaad73e",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Machine d’atwood sans frottement",
+    "options": [],
+    "answer": 0,
+    "explanation": "a = [( |P2 - P1 | ) / (P1+P2) ] . g\na = [( |m2 - m1 | ) / (m1+m2) ] . g"
+  },
+  {
+    "id": "flashcard-c60772f8-7a16-4596-bb14-9047537720e7",
+    "category": "Physique",
+    "type": "flashcard",
+    "question": "Machine d’Atwood avec frottement",
+    "options": [],
+    "answer": 0,
+    "explanation": "a = (|P2 - P1| - f) / (m1 + m2)\na = (|m2 - m1| * g - f) / (m1 + m2)\n(valable si |P2 - P1| > f ; sinon a = 0)"
+  }
+]
